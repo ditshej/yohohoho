@@ -39,3 +39,7 @@ php artisan test --compact
 ## License
 
 MIT
+
+## Deploy
+
+`./deploy.sh` deploys the newest release tag (`v*`) to the server over SSH. See [docs/deployment.md](docs/deployment.md).
