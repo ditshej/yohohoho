@@ -40,7 +40,7 @@ trap 'rm -rf "$build_dir"' EXIT
 
 echo "Building frontend assets from $TAG..."
 git archive "refs/tags/$TAG" | tar -x -C "$build_dir"
-(cd "$build_dir" && npm ci --silent && npm run build)
+(cd "$build_dir" && composer install --no-dev --no-interaction --quiet && npm ci --silent && npm run build)
 
 echo "Uploading build assets..."
 rsync -az --delete -e "ssh -p $DEPLOY_PORT" \
