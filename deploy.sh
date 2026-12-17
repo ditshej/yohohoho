@@ -49,4 +49,4 @@ rsync -az --delete -e "ssh -p $DEPLOY_PORT" \
 
 echo "Deploying $TAG..."
 ssh -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" -t \
-    "cd '$DEPLOY_PATH' && sh ./_deploy.sh '$TAG'"
+    "cd '$DEPLOY_PATH' && DEPLOY_PHP='${DEPLOY_PHP:-}' sh ./_deploy.sh '$TAG'"

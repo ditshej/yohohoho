@@ -7,7 +7,7 @@
 | Server | Metanet (Plesk) |
 | Checkout | `$DEPLOY_PATH` on the server (Plesk chroot, `~` is `/`) |
 | Document root | `<domain>/public` |
-| PHP | shell `/usr/bin/php` (set in `_deploy.sh`) |
+| PHP | shell binary from `DEPLOY_PHP` in `.env.deploy` (PHP 8.4, e.g. `/opt/php84/bin/php`; plain `php` there is 8.2) |
 
 Values (host, port, path): ask the maintainer.
 
@@ -44,6 +44,8 @@ release.
   the tag.
 - "tag … not found on origin": the tag is missing on GitHub or misspelt; push
   it or check `git tag --list 'v*'`.
+- "… is PHP x.y, composer.json needs ^8.4": `DEPLOY_PHP` in `.env.deploy` points to
+  an older PHP; set it to the 8.4 binary of the shell.
 - "uncommitted changes …": on the server run `git status`, find out where the
   change came from, then `git checkout -- <file>`.
 - Permission denied (publickey) towards GitHub: run `ssh -T git@github-<alias>`
