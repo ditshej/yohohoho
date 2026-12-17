@@ -14,7 +14,13 @@ case "$TAG" in
         ;;
 esac
 
-PHP=/usr/bin/php
+PHP="${DEPLOY_PHP:?set DEPLOY_PHP in .env.deploy}"
+
+if ! "$PHP" -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);'; then
+    echo "Deploy aborted: $PHP is PHP $("$PHP" -r 'echo PHP_VERSION;' 2>/dev/null || echo '?'), composer.json needs ^8.4." >&2
+    echo "Set DEPLOY_PHP in .env.deploy to a PHP 8.4 binary, e.g. /opt/php84/bin/php." >&2
+    exit 1
+fi
 
 git fetch --quiet --tags origin
 
@@ -29,10 +35,10 @@ fi
 
 git checkout --quiet --detach "refs/tags/$TAG"
 
-$PHP /usr/bin/composer install --no-interaction --optimize-autoloader --no-dev
+"$PHP" /usr/bin/composer install --no-interaction --optimize-autoloader --no-dev
 
-$PHP artisan migrate --force
+"$PHP" artisan migrate --force
 
-$PHP artisan optimize:clear
+"$PHP" artisan optimize:clear
 
 echo "Deployed: $TAG ($(git rev-parse --short HEAD))"
